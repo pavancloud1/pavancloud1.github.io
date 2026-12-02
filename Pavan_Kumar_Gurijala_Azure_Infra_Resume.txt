@@ -1,0 +1,82 @@
+================================================================================
+PAVAN KUMAR GURIJALA
+SENIOR AZURE / INFRASTRUCTURE ENGINEER
+================================================================================
+Location  : Hyderabad, India
+Mobile    : +91 7780646924
+Email     : pavan@pavan-cloud.in
+Portfolio : https://pavan-cloud.in
+GitHub    : https://github.com/ppavann2
+Status    : Available for Immediate Joining (Last Working Day: 18 Sep 2026)
+
+--------------------------------------------------------------------------------
+PROFESSIONAL SUMMARY
+--------------------------------------------------------------------------------
+Microsoft Certified Azure Infrastructure and Windows Engineering professional
+with 20+ Years of Experience in Windows Server Administration, Azure
+Infrastructure, Active Directory, Patch Management, Vulnerability Management,
+Microsoft 365, Exchange Online, and Team Leadership. Experienced in supporting
+global enterprise environments and banking clients including JPMorgan Chase,
+IBM, LTIMindtree, State Street Bank, Microsoft, and Mizuho Bank.
+
+--------------------------------------------------------------------------------
+CERTIFICATIONS & EDUCATION
+--------------------------------------------------------------------------------
+* Microsoft Certified: Azure Solutions Architect Expert (AZ-305) – 2022
+* Microsoft Certified: Windows Server Hybrid Core Infrastructure (AZ-800) – 2024
+* Microsoft Certified: Azure Administrator Associate (AZ-104) – 2021
+* MCSE – 2006 | ITIL v3 Foundation – 2012
+* Education: M.Sc. (Information Technology) – Nagarjuna University
+* Additional Qualifications: Computer Applications (ETDC Govt. of India, 1996),
+  UNIX (ATI-EPI, 1998), C Language (Osmania University, 1998),
+  Oracle 7.3 with Developer 2000 (ECIL, 1999)
+
+--------------------------------------------------------------------------------
+AZURE / SRE / INFRASTRUCTURE SKILLS
+--------------------------------------------------------------------------------
+* Microsoft Platforms: Windows Server (2000–2019), Active Directory, Group Policy,
+  VMware vSphere/ESXi & Horizon VDI, SCCM/MECM, BigFix/Tanium, SQL Support, M365
+* Patch & Vulnerability Mgmt: Tenable, VMware vCenter Protect 8.0, Shavlik NetChk,
+  WSUS, IBM BigFix, Tanium, SCCM/MECM
+* Azure Compute & Networking: AKS, ACR, Azure Virtual Machines, VM Sizing/Images,
+  Subscriptions, Resource Groups, Storage Accounts, Azure Migrate, VNets, VNet
+  Peering, DNS/DHCP, Azure RBAC
+* IaC, Automation & CI/CD: Terraform, Ansible exposure, PowerShell Automation,
+  Azure DevOps, Azure Repos/Git, Azure Pipelines (YAML), Docker
+* Observability & Reliability: Grafana, Splunk, OpsRamp, ExtraHop, SolarWinds,
+  ENOW, SCOM, Lansweeper, KQL, WinDbg/Perfmon/PAL, ServiceNow, ITIL CAB, RCA
+* Hardware, Backup & Messaging: Dell PowerEdge (2950/SC430/6400), HP, IBM Blade,
+  Cisco UCS, Tivoli Storage Manager (TSM) 6.3, On-Prem Exchange, Exchange Online,
+  Proofpoint, BlueCAT IPAM, CyberArk, Duo MFA
+
+--------------------------------------------------------------------------------
+FEATURED PROJECTS
+--------------------------------------------------------------------------------
+1. Terraform Infrastructure Provisioning on Azure
+   - Provisioned Dev, Test, and Prod Azure environments using parameterized
+     Terraform modules and Azure Blob Storage remote state locking.
+2. Python Application Deployment on AKS Using Azure DevOps CI/CD
+   - Built Azure DevOps YAML pipelines to containerize a Python Flask app, push
+     to ACR, deploy to AKS with Istio & Kubernetes Gateway API, custom DNS, and
+     cert-manager / Let's Encrypt TLS.
+
+--------------------------------------------------------------------------------
+PROFESSIONAL EXPERIENCE
+--------------------------------------------------------------------------------
+1. Synechron | Lead-Specialist – IT Operations (Client: Mizuho Bank)
+   Duration: July 2023 – September 2026
+2. Cloud4C (A CtrlS Company) | Principal Engineer / Tech Lead-Manager
+   Duration: October 2022 – June 2023 (100+ Global Customers, 25+ Team)
+3. Mindtree (L&T Group) | Technical Specialist / Shift Lead (Client: Microsoft)
+   Duration: February 2022 – October 2022 (Azure Data Center Support)
+4. IBM | Subject Matter Expert – Windows (Client: State Street Bank / IOL)
+   Duration: October 2019 – February 2022 (20,000+ Windows Servers)
+5. JPMorgan Chase | Associate
+   Duration: June 2017 – October 2019 (95,000+ Windows Servers)
+6. IBM | Technical Services Specialist (Irving Oil, IHG UK, British Petroleum UK)
+   Duration: August 2015 – June 2017
+7. ValueLabs | Technical Service Specialist – AD/Messaging (Celgene Corp, US)
+   Duration: December 2010 – August 2015 (1,800+ Windows & 16 Mail Servers)
+8. Magna Infotech | System Administrator (Oct 2005 – Dec 2010) &
+   Freelance Hardware Technician (Feb 1998 – Dec 2002)
+================================================================================
