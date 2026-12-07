@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pavan Kumar Gurijala | Senior Azure &amp; Infrastructure Engineer</title>
+    <meta name="description" content="Portfolio & Interactive Resume of Pavan Kumar Gurijala - Microsoft Certified Azure Solutions Architect Expert (AZ-305) & Senior Windows/Azure Infrastructure Engineer with 20+ years of global banking & enterprise experience.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config for Custom Fonts & Dark Mode -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle background grid & smooth transitions */
+        .bg-grid-pattern {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+        }
+        .dark .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+        }
+
+        /* Passport Portrait Framing (3.5 x 4.5 proportion, focused on head & shoulders) */
+        .passport-photo-crop {
+            object-fit: cover;
+            object-position: center 14%;
+        }
+
+        /* Print styles for clean resume generation */
+        @media print {
+            nav, #toast-container, .no-print {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            section {
+                padding-top: 1.25rem !important;
+                padding-bottom: 1.25rem !important;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300">
+<canvas id="starfield-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand / Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-mono font-bold text-base shadow-sm group-hover:bg-brand-500 transition-colors">
+                        PG
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white leading-none">
+                            Pavan Kumar Gurijala
+                        </span>
+                        <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">
+                            pavan-cloud.in
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About</a>
+                    <a href="#certifications" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Certifications</a>
+                    <a href="#skills" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Skills</a>
+                    <a href="#projects" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Projects</a>
+                    <a href="#experience" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Experience</a>
+                    <a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Right Actions: Theme Toggle & Mobile Menu Button -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer">
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                        <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+                    </button>
+
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium shadow-sm transition-all">
+                        <span>Hire Me</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+
+                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1 shadow-lg">
+            <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+            <a href="#certifications" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Certifications</a>
+            <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Skills</a>
+            <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Projects</a>
+            <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Experience</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-brand-600 dark:text-brand-400 font-semibold">Contact</a>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+        <!-- HERO SECTION -->
+        <section class="relative overflow-hidden bg-grid-pattern border-b border-slate-200/70 dark:border-slate-800/70">
+            <div class="absolute inset-0 bg-gradient-to-b from-brand-500/5 via-transparent to-transparent pointer-events-none"></div>
+            
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 lg:py-20 relative">
+                <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 lg:gap-10">
+                    
+                    <!-- Right Column on Desktop / TOP FIRST on Mobile: Animated Video Avatar + Terminal Snapshot -->
+                    <div class="order-first lg:order-last w-full lg:w-[29rem] shrink-0 space-y-4 sm:space-y-5">
+                        <!-- TOP ANIMATED AVATAR CARD -->
+                        <div class="rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-6 shadow-lg backdrop-blur-sm">
+                            <div class="flex items-center gap-4 sm:gap-5">
+                                <!-- Animated Video Avatar Frame (3.5 : 4.5 proportion) -->
+                                <div class="relative group w-28 h-36 sm:w-[7.75rem] sm:h-[9.75rem] rounded-xl overflow-hidden shrink-0 border-2 border-brand-500/50 dark:border-brand-400/50 bg-[#e8dfd5] shadow-md">
+                                    <video
+                                        id="profile-avatar-video"
+                                        src="avatar.mp4"
+                                        poster="0123445.jpg"
+                                        autoplay
+                                        loop
+                                        playsinline
+                                        onclick="toggleAvatarAudio()"
+                                        class="w-full h-full object-cover object-top cursor-pointer"
+                                        onerror="handleProfileVideoError()"
+                                    ></video>
+
+                                    <!-- Unmute / Mute Toggle Button -->
+                                    <button
+                                        id="avatar-audio-btn"
+                                        type="button"
+                                        onclick="toggleAvatarAudio()"
+                                        aria-label="Toggle Avatar Audio"
+                                        title="Tap to Unmute / Mute"
+                                        class="absolute bottom-1.5 right-1.5 z-10 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-950/80 hover:bg-brand-600 text-white backdrop-blur-sm border border-white/20 shadow-sm transition-colors cursor-pointer"
+                                    >
+                                        <i id="avatar-icon-muted" data-lucide="volume-x" class="w-3.5 h-3.5 text-rose-400"></i>
+                                        <i id="avatar-icon-unmuted" data-lucide="volume-2" class="w-3.5 h-3.5 hidden text-emerald-400"></i>
+                                        <span id="avatar-audio-label" class="text-[10px] font-mono font-semibold tracking-tight">Sound</span>
+                                    </button>
+
+                                    <!-- Fallback Static Portrait (0123445.jpg) -->
+                                    <img
+                                        id="profile-photo-img"
+                                        src="0123445.jpg"
+                                        alt="Pavan Kumar Gurijala - Passport Portrait"
+                                        class="hidden w-full h-full passport-photo-crop"
+                                        onerror="handleProfileImageError()"
+                                    />
+
+                                    <!-- Fallback SVG Portrait if external file isn't present in preview environment -->
+                                    <div id="profile-photo-fallback" class="hidden w-full h-full bg-gradient-to-br from-brand-700 via-brand-600 to-sky-700 flex flex-col items-center justify-center text-white select-none">
+                                        <svg class="w-11 h-11 text-white/95" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                            <circle cx="12" cy="7" r="4"></circle>
+                                        </svg>
+                                        <span class="text-[11px] font-mono font-bold tracking-wider uppercase mt-1 text-brand-100">PKG</span>
+                                    </div>
+                                </div>
+
+                                <!-- Executive Credentials -->
+                                <div class="flex-1 min-w-0">
+                                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-brand-50 dark:bg-brand-950/80 border border-brand-200/70 dark:border-brand-800/60 text-[10px] sm:text-[11px] font-mono font-semibold text-brand-700 dark:text-brand-300">
+                                        <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0"></i>
+                                        <span class="truncate">AZ-305 &bull; AZ-104 &bull; AZ-800</span>
+                                    </div>
+                                    <h2 class="mt-2 font-bold text-slate-900 dark:text-white text-base sm:text-xl leading-tight">
+                                        Pavan Kumar Gurijala
+                                    </h2>
+                                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                                        M.Sc. (IT) &bull; MCSE &bull; ITIL v3
+                                    </p>
+                                    <p class="text-[11px] sm:text-xs font-mono text-emerald-600 dark:text-emerald-400 mt-1">
+                                        20+ Yrs Enterprise Infra
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Terminal / Infrastructure Snapshot Card (Hidden on small mobile screens to keep hero compact, visible from sm upwards) -->
+                        <div class="hidden sm:block rounded-2xl bg-slate-900 dark:bg-slate-900/95 border border-slate-800 shadow-xl overflow-hidden text-slate-200">
+                            <!-- Terminal Header -->
+                            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-950/70 border-b border-slate-800">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                                </div>
+                                <span class="text-xs font-mono text-slate-400">pavan@azure-infra:~</span>
+                                <span class="text-[11px] font-mono text-emerald-400">READY</span>
+                            </div>
+
+                            <!-- Terminal Body -->
+                            <div class="p-4 font-mono text-xs space-y-3 leading-relaxed">
+                                <div>
+                                    <span class="text-emerald-400">$</span> <span class="text-slate-300">get-engineer-stats --summary</span>
+                                    <div class="mt-2 grid grid-cols-2 gap-2">
+                                        <div class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/60">
+                                            <div class="text-base font-bold text-white font-sans">20+ Years</div>
+                                            <div class="text-[11px] text-slate-400">Windows &amp; Azure Infra</div>
+                                        </div>
+                                        <div class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/60">
+                                            <div class="text-base font-bold text-brand-400 font-sans">95,000+</div>
+                                            <div class="text-[11px] text-slate-400">Servers Supported</div>
+                                        </div>
+                                        <div class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/60">
+                                            <div class="text-sm font-bold text-sky-400 font-sans">AZ-305 Expert</div>
+                                            <div class="text-[11px] text-slate-400">AZ-104 &bull; AZ-800</div>
+                                        </div>
+                                        <div class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/60">
+                                            <div class="text-sm font-bold text-emerald-400 font-sans">Immediate</div>
+                                            <div class="text-[11px] text-slate-400">Availability Status</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pt-1.5 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-800/80">
+                                    <span>Web: <span class="text-slate-200">pavan-cloud.in</span></span>
+                                    <span>GitHub: <span class="text-brand-400">@pavancloud1</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Left Hero Content on Desktop / Below Video on Mobile -->
+                    <div class="order-last lg:order-first flex-1 max-w-2xl">
+                        <!-- Availability & Certification Badges -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
+                                <span class="relative flex h-2 w-2 shrink-0">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                                </span>
+                                <span>Immediate Joining (LWD: 18 Sep 2026)</span>
+                            </div>
+
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/25 text-brand-700 dark:text-brand-300 text-xs font-semibold">
+                                <i data-lucide="award" class="w-3.5 h-3.5 shrink-0"></i>
+                                <span>Azure Solutions Architect Expert (AZ-305)</span>
+                            </div>
+                        </div>
+
+                        <!-- Name & Headline -->
+                        <h1 class="mt-4 sm:mt-5 text-2xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+                            Pavan Kumar Gurijala
+                        </h1>
+                        <p class="mt-2 text-base sm:text-2xl font-semibold text-brand-600 dark:text-brand-400">
+                            Senior Azure &amp; Infrastructure Engineer
+                        </p>
+
+                        <!-- Concise Summary -->
+                        <p class="mt-4 sm:mt-5 text-sm sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Microsoft Certified Azure Infrastructure &amp; Windows Engineering leader with <strong class="text-slate-900 dark:text-white font-semibold">20+ years of experience</strong> across Windows Server Administration (up to 95,000+ server fleets), Active Directory, Azure Cloud, Terraform IaC, Patch &amp; Vulnerability Management (Tenable, SCCM/MECM, Tanium, BigFix), Microsoft 365, and global banking operations.
+                        </p>
+
+                        <!-- Compact Mobile Quick-Stats Grid (Visible only on xs mobile) -->
+                        <div class="mt-4 grid grid-cols-2 gap-2 sm:hidden font-mono">
+                            <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <div class="text-sm font-bold text-slate-900 dark:text-white font-sans">20+ Years</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400">Windows &amp; Azure Infra</div>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <div class="text-sm font-bold text-brand-600 dark:text-brand-400 font-sans">95,000+</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400">Servers Supported</div>
+                            </div>
+                        </div>
+
+                        <!-- Client Logos / Enterprise Pedigree Pill Strip -->
+                        <div class="mt-5 flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-mono text-slate-600 dark:text-slate-400">
+                            <span class="text-slate-400 dark:text-slate-500 w-full sm:w-auto">Enterprise Pedigree:</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-semibold text-slate-800 dark:text-slate-200">JPMorgan Chase</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-semibold text-slate-800 dark:text-slate-200">IBM</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-semibold text-slate-800 dark:text-slate-200">Microsoft</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-semibold text-slate-800 dark:text-slate-200">Mizuho Bank</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-semibold text-slate-800 dark:text-slate-200">State Street Bank</span>
+                        </div>
+
+                        <!-- Location & Quick Contact Meta -->
+                        <div class="mt-5 sm:mt-6 flex flex-wrap items-center gap-y-2.5 gap-x-5 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                            <span class="inline-flex items-center gap-1.5">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-brand-500 shrink-0"></i>
+                                Hyderabad, India
+                            </span>
+                            <button onclick="copyText('77806469XX', 'Phone number')" class="inline-flex items-center gap-1.5 hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer" title="Click to copy phone">
+                                <i data-lucide="phone" class="w-4 h-4 text-brand-500 shrink-0"></i>
+                                +91 77806469XX
+                            </button>
+                            <button onclick="copyText('pavan@pavan-cloud.in', 'Email address')" class="inline-flex items-center gap-1.5 hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer" title="Click to copy email">
+                                <i data-lucide="mail" class="w-4 h-4 text-brand-500 shrink-0"></i>
+                                pavan@pavan-cloud.in
+                            </button>
+                        </div>
+
+                        <!-- Primary CTA Buttons -->
+                        <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 no-print">
+                            <a href="Pavan_kumar_Gurijala_infra_mgmt.pdf" download="Pavan_kumar_Gurijala_infra_mgmt.pdf" onclick="showToast('Downloading Pavan_kumar_Gurijala_infra_mgmt.pdf...')" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-md shadow-brand-600/20 transition-all cursor-pointer">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                <span>Download Full Resume</span>
+                            </a>
+
+                            <a href="https://github.com/pavancloud1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-sm border border-slate-200 dark:border-slate-700 shadow-sm transition-all">
+                                <i data-lucide="github" class="w-4 h-4"></i>
+                                <span>GitHub (pavancloud1)</span>
+                            </a>
+
+                            <a href="#contact" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-200/70 dark:bg-slate-800/70 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm transition-all">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Contact Me</span>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 1) ABOUT ME SECTION -->
+        <section id="about" class="py-12 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row gap-8 md:gap-10 items-start">
+                <div class="md:w-1/3">
+                    <span class="text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold">01 / Executive Profile</span>
+                    <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+                        About Me
+                    </h2>
+                    <div class="mt-3 w-12 h-1 rounded-full bg-brand-600"></div>
+                </div>
+
+                <div class="md:w-2/3 space-y-4 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                    <p>
+                        I am a <strong class="text-slate-900 dark:text-white font-semibold">Microsoft Certified Azure Solutions Architect Expert (AZ-305)</strong> and <strong class="text-slate-900 dark:text-white font-semibold">Senior Windows &amp; Azure Infrastructure Engineer</strong> with <strong class="text-slate-900 dark:text-white font-semibold">20+ years of experience</strong> managing mission-critical enterprise environments and global banking infrastructures.
+                    </p>
+                    <p>
+                        Throughout my career with tier-one technology leaders including <strong class="text-slate-900 dark:text-white font-semibold">Synechron, Cloud4C, LTIMindtree, IBM, JPMorgan Chase, ValueLabs, and Magna Infotech</strong>, I have architected, patched, secured, and automated server fleets scaling up to <strong class="text-slate-900 dark:text-white font-semibold">95,000+ Windows servers</strong> for marquee clients such as <strong class="text-slate-900 dark:text-white font-semibold">Mizuho Bank, Microsoft, State Street Bank, Celgene, BP, IHG, and Irving Oil</strong>.
+                    </p>
+                    <p>
+                        My core strengths span <strong class="text-slate-900 dark:text-white font-semibold">Windows Active Directory &amp; GPO governance</strong>, <strong class="text-slate-900 dark:text-white font-semibold">Azure Cloud &amp; Terraform Infrastructure-as-Code</strong>, <strong class="text-slate-900 dark:text-white font-semibold">AKS &amp; Azure DevOps CI/CD</strong>, enterprise <strong class="text-slate-900 dark:text-white font-semibold">Patch &amp; Vulnerability Management (SCCM/MECM, Tanium, BigFix, Tenable)</strong>, <strong class="text-slate-900 dark:text-white font-semibold">Microsoft 365 / Exchange Online / Proofpoint</strong>, and leading 24x7 global operations teams of up to 25+ engineers.
+                    </p>
+
+                    <!-- Highlights Strip -->
+                    <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                            <div class="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-3">
+                                <i data-lucide="cloud-cog" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-semibold text-slate-900 dark:text-white text-sm">Azure Cloud &amp; IaC</h3>
+                            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">AZ-305 certified architecture, Terraform modules, AKS, ACR, Azure Migrate &amp; CI/CD.</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3">
+                                <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-semibold text-slate-900 dark:text-white text-sm">AD, Patch &amp; Tenable</h3>
+                            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Multi-forest AD DS, MECM/SCCM, Tanium, BigFix &amp; CVSS vulnerability remediation.</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                            <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-semibold text-slate-900 dark:text-white text-sm">Banking &amp; Team Lead</h3>
+                            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Led 10–25+ engineer shifts with ITIL CAB governance and zero-downtime delivery.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2) CERTIFICATIONS & EDUCATION SECTION -->
+        <section id="certifications" class="py-12 sm:py-20 bg-slate-100/60 dark:bg-slate-900/35 backdrop-blur-[1px] border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold">02 / Credentials &amp; Academics</span>
+                    <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+                        Microsoft Certifications &amp; Education
+                    </h2>
+                </div>
+
+                <!-- Certifications Grid -->
+                <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                    <!-- AZ-305 -->
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border-2 border-brand-500/40 dark:border-brand-500/40 p-5 shadow-sm relative overflow-hidden">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-brand-600 text-white">AZ-305 &bull; 2022</span>
+                            <i data-lucide="award" class="w-6 h-6 text-brand-600 dark:text-brand-400"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 dark:text-white text-sm leading-snug">
+                            Microsoft Certified: Azure Solutions Architect Expert
+                        </h3>
+                        <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                            Expert-level enterprise cloud &amp; hybrid infrastructure design.
+                        </p>
+                    </div>
+
+                    <!-- AZ-800 -->
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300">AZ-800 &bull; 2024</span>
+                            <i data-lucide="server" class="w-5 h-5 text-sky-600 dark:text-sky-400"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 dark:text-white text-sm leading-snug">
+                            Windows Server Hybrid Core Infrastructure
+                        </h3>
+                        <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                            Hybrid Active Directory, Windows Server &amp; Azure integration.
+                        </p>
+                    </div>
+
+                    <!-- AZ-104 -->
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">AZ-104 &bull; 2021</span>
+                            <i data-lucide="cloud" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 dark:text-white text-sm leading-snug">
+                            Microsoft Certified: Azure Administrator Associate
+                        </h3>
+                        <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                            Azure compute, VNets, storage, RBAC &amp; governance operations.
+                        </p>
+                    </div>
+
+                    <!-- MCSE & ITIL -->
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">2006 &amp; 2012</span>
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 dark:text-white text-sm leading-snug">
+                            MCSE (2006) &amp; ITIL v3 Foundation (2012)
+                        </h3>
+                        <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                            Microsoft Certified Systems Engineer &amp; ITIL service management.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Education & Foundation Qualifications -->
+                <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 shadow-sm flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Postgraduate Degree</span>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-base mt-0.5">
+                                M.Sc. (Information Technology)
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+                                Nagarjuna University
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 shadow-sm">
+                        <div class="flex items-center gap-2 mb-2.5">
+                            <i data-lucide="book-open" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-sm">Additional Technical Qualifications</h3>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300">
+                            <div class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0 mt-1.5"></span>
+                                <span><strong>Computer Applications</strong> – ETDC, Dept. of Electronics, Govt. of India (1996)</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0 mt-1.5"></span>
+                                <span><strong>UNIX Systems</strong> – Advanced Training Institute for Electronics &amp; Process Instrumentation (1998)</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0 mt-1.5"></span>
+                                <span><strong>C Language</strong> – University College of Engineering, Osmania University (1998)</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0 mt-1.5"></span>
+                                <span><strong>Oracle 7.3 with Developer 2000</strong> – Electronics Corporation of India Ltd (ECIL) (1999)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3) CORE TECHNICAL SKILLS SECTION -->
+        <section id="skills" class="py-12 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl">
+                <span class="text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold">03 / Technical Stack</span>
+                <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+                    Azure, SRE &amp; Infrastructure Skills
+                </h2>
+                <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+                    Comprehensive enterprise toolset spanning Azure cloud engineering, Terraform IaC, Active Directory, vulnerability &amp; patch compliance, M365 messaging, and observability.
+                </p>
+            </div>
+
+            <div class="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                <!-- Category 1: Azure Compute & Networking -->
+                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-brand-600/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="cloud" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-base">Azure Compute &amp; Network</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Cloud Architecture &amp; Migration</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800/60">Azure Kubernetes Service (AKS)</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Azure Container Registry (ACR)</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Azure Virtual Machines</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Azure Migrate</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">VNets &amp; VNet Peering</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Azure Storage Accounts</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Azure RBAC &amp; Subscriptions</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">VM Sizing &amp; Custom Images</span>
+                    </div>
+                </div>
+
+                <!-- Category 2: IaC, Automation & CI/CD -->
+                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-sky-600/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="terminal" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-base">IaC, Automation &amp; CI/CD</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">DevOps &amp; Scripting</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/60">Terraform (IaC)</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">PowerShell Automation</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Azure DevOps &amp; Pipelines</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Azure Repos / Git</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Docker</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Ansible (Exposure)</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">YAML Build/Release</span>
+                    </div>
+                </div>
+
+                <!-- Category 3: Microsoft Platforms & Identity -->
+                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="server" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-base">Microsoft Platforms &amp; Identity</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">AD DS, Virtualization &amp; M365</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60">Windows Active Directory</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Windows Server 2000–2019</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Group Policy (GPO) &amp; FSMO</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">VMware vSphere / ESXi</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">VMware Horizon VDI</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Microsoft 365 &amp; Exchange Online</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">On-Prem Exchange &amp; Proofpoint</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">BlueCAT IPAM &amp; CyberArk</span>
+                    </div>
+                </div>
+
+                <!-- Category 4: Patch & Vulnerability Management -->
+                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-rose-600/10 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-base">Patch &amp; Vulnerability Mgmt</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Enterprise Security &amp; Compliance</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/60">Tenable Vulnerability Mgmt</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">SCCM / MECM</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Tanium</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">IBM BigFix</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">WSUS</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">VMware vCenter Protect 8.0</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Shavlik NetChk</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Duo MFA &amp; Security Auditing</span>
+                    </div>
+                </div>
+
+                <!-- Category 5: Observability & Diagnostics -->
+                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-amber-600/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="activity" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-base">Observability &amp; Diagnostics</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Monitoring &amp; Root Cause Tools</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60">Grafana &amp; Splunk</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">OpsRamp &amp; ExtraHop</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">SolarWinds &amp; SCOM</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">ENOW &amp; Lansweeper</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">KQL (Kusto Query Language)</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">WinDbg, Perfmon &amp; PAL</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">PsTools &amp; RAMMap</span>
+                    </div>
+                </div>
+
+                <!-- Category 6: SRE Operations, Backup & Hardware -->
+                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-600/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="hard-drive" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-base">SRE Ops, Backup &amp; Hardware</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">ITIL, Storage &amp; Data Center</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60">ServiceNow &amp; ITIL CAB</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Sev2 / Sev3 Incident &amp; RCA</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Tivoli Storage Manager (TSM 6.3)</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">SQL Server Support</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Dell PowerEdge (2950/SC430/6400)</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">HP, IBM Blade &amp; Cisco UCS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4) FEATURED HANDS-ON CLOUD & DEVOPS PROJECTS SECTION -->
+        <section id="projects" class="py-12 sm:py-24 bg-slate-100/60 dark:bg-slate-900/35 backdrop-blur-[1px] border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold">04 / Cloud Architecture &amp; DevOps</span>
+                        <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+                            Featured Azure &amp; DevOps Projects
+                        </h2>
+                    </div>
+                    <a href="https://github.com/pavancloud1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+                        <span>Explore Repositories on GitHub</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <div class="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Project 1 -->
+                    <article class="flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-7 shadow-sm hover:border-brand-500/60 transition-all">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400">
+                                    Project 01 &bull; Terraform + Azure IaC
+                                </span>
+                                <i data-lucide="layers" class="w-5 h-5 text-slate-400"></i>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">
+                                Terraform Infrastructure Provisioning on Azure
+                            </h3>
+                            <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside leading-relaxed">
+                                <li>Implemented Infrastructure as Code (IaC) using <strong>Terraform</strong> to provision and standardize Azure infrastructure across <strong>Dev, Test, and Prod</strong> environments.</li>
+                                <li>Parameterized Terraform configurations with environment-specific variables and reusable modules (VMs, VNets, Subnets, NSGs, Storage Accounts) to maintain DRY definitions across environments.</li>
+                                <li>Configured <strong>Azure Blob Storage</strong> as the Terraform remote backend with state locking and isolated state files for each environment.</li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Terraform</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Azure Blob Backend</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">VNets / NSGs</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Azure Repos</span>
+                            </div>
+                            <a href="https://github.com/pavancloud1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+                                <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                                <span>Source &amp; Configs</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-7 shadow-sm hover:border-brand-500/60 transition-all">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400">
+                                    Project 02 &bull; AKS + Azure DevOps CI/CD
+                                </span>
+                                <i data-lucide="container" class="w-5 h-5 text-slate-400"></i>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">
+                                Python Application Deployment on AKS Using Azure DevOps CI/CD
+                            </h3>
+                            <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside leading-relaxed">
+                                <li>Built an <strong>Azure DevOps YAML CI/CD pipeline</strong> triggered by commits to Azure Repos to build Docker images for a Python Flask app, push to <strong>Azure Container Registry (ACR)</strong>, and deploy to <strong>AKS</strong>.</li>
+                                <li>Deployed workloads using Kubernetes Deployment and ClusterIP Service manifests, configuring AKS routing with <strong>Istio and Kubernetes Gateway API</strong>.</li>
+                                <li>Connected a GoDaddy custom domain via DNS A record, automated TLS issuance/renewal with <strong>cert-manager and Let’s Encrypt</strong>, and enforced HTTP-to-HTTPS redirection.</li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">AKS</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Docker &amp; ACR</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Istio Gateway</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">cert-manager TLS</span>
+                            </div>
+                            <a href="https://github.com/pavancloud1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+                                <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                                <span>Pipeline YAML</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5) COMPLETE CAREER EXPERIENCE TIMELINE SECTION -->
+        <section id="experience" class="py-12 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold">05 / Career History (1998 – 2026)</span>
+                    <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+                        Professional Experience
+                    </h2>
+                    <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+                        Over two decades of progressive engineering and team leadership across global investment banks, cloud providers, and Fortune 500 enterprises.
+                    </p>
+                </div>
+                <button onclick="toggleAllExperience()" id="toggle-all-exp-btn" class="no-print self-start sm:self-end inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
+                    <i data-lucide="chevrons-up" class="w-4 h-4"></i>
+                    <span>Compact Earlier Roles</span>
+                </button>
+            </div>
+
+            <!-- Vertical Timeline -->
+            <div class="mt-10 sm:mt-12 relative border-l-2 border-slate-300 dark:border-slate-700 ml-2 sm:ml-6 space-y-6 sm:space-y-8">
+                
+                <!-- 1. SYNECHRON (Mizuho Bank) -->
+                <div class="relative pl-5 sm:pl-10">
+                    <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-brand-600 ring-4 ring-white dark:ring-slate-950"></span>
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                                        Synechron
+                                    </h3>
+                                    <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800/60">
+                                        Client: Mizuho Bank
+                                    </span>
+                                </div>
+                                <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                                    Lead-Specialist – IT Operations / Specialist – IT Operations
+                                </p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                                July 2023 – September 2026
+                            </span>
+                        </div>
+
+                        <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Azure &amp; Terraform</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Azure DevOps &amp; AKS</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">SCCM/MECM</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Tenable</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">O365 &amp; Proofpoint</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">OpsRamp / Splunk / Grafana</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">BlueCAT &amp; CyberArk</span>
+                        </div>
+
+                        <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                            <li><strong>Azure Cloud &amp; IaC:</strong> Implemented modular Terraform configurations (VMs, VNets, Subnets, NSGs, Storage Accounts) across DEV, TEST, and PROD with Azure Blob remote state locking and integrated Azure DevOps YAML CI/CD pipelines &amp; Docker/ACR deployments.</li>
+                            <li><strong>Windows, AD &amp; VDI Operations:</strong> Administered Windows Server, Active Directory, VMware Horizon VDI, and on-premises to Azure migrations using Azure Migrate with zero/minimal production downtime.</li>
+                            <li><strong>Patch &amp; Vulnerability Governance:</strong> Owned end-to-end Windows/Exchange/VDI patching via SCCM/MECM &amp; PowerShell, AD/SCCM 60-day stale object cleanup, and CVSS-prioritized Tenable vulnerability remediation plans.</li>
+                            <li><strong>M365, Proofpoint &amp; Team Leadership:</strong> Directed daily health checks (AD, SSL, O365 mail flow, vCenter, Citrix TSM backups via OpsRamp/ExtraHop/ENOW), Proofpoint quarantine/phishing response, Confluence SOPs, and shift/queue leadership.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 2. CLOUD4C (A CtrlS Company) -->
+                <div class="relative pl-5 sm:pl-10">
+                    <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                                        Cloud4C (A CtrlS Company)
+                                    </h3>
+                                    <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                                        100+ Global Enterprise Customers
+                                    </span>
+                                </div>
+                                <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                                    Principal Engineer / Tech Lead &amp; Manager
+                                </p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                October 2022 – June 2023
+                            </span>
+                        </div>
+
+                        <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                            <li><strong>Cloud Ops &amp; People Leadership:</strong> Led delivery and 24x7 cloud operations for <strong>25+ engineers</strong> across 100+ global customer accounts, managing SuccessFactors appraisals, shift rosters, campus hiring, and daily PowerBI SLA/DSAT governance reviews.</li>
+                            <li><strong>Active Directory &amp; Azure Engineering:</strong> Provisioned Azure infrastructure with Terraform &amp; Ansible and administered enterprise Active Directory (FSMO roles, trusts, Kerberos KDCs, replication topology, root/DC OU GPOs, server hardening, and DC backups/restores).</li>
+                            <li><strong>Security, Audit &amp; Tooling:</strong> Managed patch/endpoint compliance with BigFix, FortiClient, and Zabbix monitoring while leading IT security audits, SOP/SOW authoring, and cross-team KT sessions.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 3. MINDTREE (Microsoft Azure Data Center Support) -->
+                <div class="relative pl-5 sm:pl-10">
+                    <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                                        Mindtree (A Larsen &amp; Toubro Group Company)
+                                    </h3>
+                                    <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/60">
+                                        Client: Microsoft (Azure Data Center Support)
+                                    </span>
+                                </div>
+                                <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                                    Technical Specialist / Shift Lead
+                                </p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                February 2022 – October 2022
+                            </span>
+                        </div>
+
+                        <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                            <li><strong>Microsoft Azure Deployment Infrastructure:</strong> Managed Azure deployment infrastructure servers, pre-production build-outs, smoke tests, Azure build/release pipeline CRs, VM boot diagnostics, and live-site Sev2/Sev3 incident resolution via Microsoft ICM, XTS, and ATOM.</li>
+                            <li><strong>Observability &amp; Cost Optimization:</strong> Leveraged Kusto Query Language (KQL), Power BI (TTA/TTE/TTM metrics), and VMware CloudHealth for cloud cost optimization alongside Windows Server, AD, DNS, and DHCP failover administration.</li>
+                            <li><strong>Team Leadership:</strong> Supervised a team of <strong>12 support engineers</strong>, running daily scrum calls with dev teams, authoring SharePoint TSGs, and presenting Monthly Business Reviews (MBR).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 4. IBM (State Street Bank / IOL) -->
+                <div class="relative pl-5 sm:pl-10">
+                    <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                                        IBM
+                                    </h3>
+                                    <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60">
+                                        Client: State Street Bank / IOL &bull; 20,000+ Servers
+                                    </span>
+                                </div>
+                                <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                                    Subject Matter Expert – Windows &amp; Azure
+                                </p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                October 2019 – February 2022
+                            </span>
+                        </div>
+
+                        <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                            <li><strong>Enterprise Azure Migrations &amp; Terraform:</strong> Built Azure VMs with Terraform, configured multi-region VNets and peering, implemented subscription/RG RBAC, migrated on-premises VMs to Azure, and transitioned MS SQL workloads to PaaS.</li>
+                            <li><strong>30,000-Server Patching &amp; Deep Diagnostics:</strong> Planned and executed annual security patching across <strong>30,000 Windows servers</strong> (clusters, DBs, web servers) using IBM BigFix, Tanium, and SCCM 2012; analyzed memory dumps and crashes using WinDbg, Perfmon, Poolmon, and PsTools.</li>
+                            <li><strong>Active Directory &amp; Compliance:</strong> Led Domain Controller upgrades (Win2k3/2k8 to 2012 R2), AD Connect hybrid sync, AGPM GPO governance, ITCS104 security audits, and a <strong>10-member</strong> engineering team.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 5. JPMORGAN CHASE -->
+                <div class="relative pl-5 sm:pl-10">
+                    <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                                        JPMorgan Chase
+                                    </h3>
+                                    <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800/60">
+                                        95,000+ Windows Servers Environment
+                                    </span>
+                                </div>
+                                <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                                    Associate – Global Windows, VMware &amp; Azure Infrastructure
+                                </p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                June 2017 – October 2019
+                            </span>
+                        </div>
+
+                        <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                            <li><strong>Massive-Scale Banking Infrastructure:</strong> Supported a global estate of <strong>95,000+ Windows servers</strong>, executing security patching on 40,000+ servers via SCCM 2012, firmware/driver upgrades on Dell, HP, and Cisco UCS hardware, and PowerShell automation.</li>
+                            <li><strong>VMware Virtualization &amp; Azure Cloud:</strong> Administered VMware vSphere/ESXi clusters (HA, DRS, vMotion, P2V migrations) and managed Azure subscriptions, VNets, Storage Accounts, Azure AD, RBAC, and on-prem-to-Azure VM migrations.</li>
+                            <li><strong>Active Directory &amp; Team Lead:</strong> Managed a <strong>12-member shift team</strong>, led global AD migrations (2003/2008 R2 to 2012 R2), Quest DC backups, deleted AD object restorations, and enterprise GPO cleanup.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 6. IBM (Irving Oil, IHG UK, British Petroleum UK) -->
+                <div class="relative pl-5 sm:pl-10">
+                    <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                                        IBM
+                                    </h3>
+                                    <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                                        Irving Oil (Canada) &bull; IHG (UK) &bull; British Petroleum (UK)
+                                    </span>
+                                </div>
+                                <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                                    Technical Services Specialist
+                                </p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                August 2015 – June 2017
+                            </span>
+                        </div>
+
+                        <ul class="exp-extra mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                            <li>Led US-to-India data center transition for InterContinental Hotels Group (IHG, UK) and managed 50 ESXi hosts and 300+ VMs across Windows 2000/2003/2008/2012 and Linux platforms.</li>
+                            <li>Executed IBM BigFix &amp; offline WSUS patching, Storage vMotion, P2V/V2V conversions, McAfee ePO 4.0 compliance, TSM backup troubleshooting, and ITCS104 security audits.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 7. VALUELABS (Celgene Corporation) -->
+                <div class="relative pl-5 sm:pl-10">
+                    <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                                        ValueLabs
+                                    </h3>
+                                    <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                                        Client: Celgene Corporation (US &amp; Switzerland) &bull; 1,800+ Servers
+                                    </span>
+                                </div>
+                                <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                                    Technical Service Specialist – AD / Messaging &amp; Virtualization
+                                </p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                December 2010 – August 2015
+                            </span>
+                        </div>
+
+                        <ul class="exp-extra mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                            <li>Managed patching across 2,500 Windows servers using VMware vCenter Protect 8.0, Shavlik NetChk, and WSUS, and drove virtualization initiatives achieving ~90% server virtualization.</li>
+                            <li>Administered multi-site Microsoft Exchange 2007/2010 (16 mail servers), Proofpoint/Postini email security, Symantec Enterprise Vault, Quest Migration Manager / ADMT AD migrations, and daily IBM Tivoli Storage Manager (TSM) backups—cutting onboarding TAT by 50% and ticket resolution time by 25%.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 8. MAGNA INFOTECH & EARLY CAREER FOUNDATION -->
+                <div class="relative pl-5 sm:pl-10">
+                    <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                                        Magna Infotech &amp; Early Career Hardware/Systems Foundation
+                                    </h3>
+                                </div>
+                                <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                                    System Administrator (2005–2010) &bull; Freelance Hardware &amp; Systems Technician (1998–2002)
+                                </p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                1998 – December 2010
+                            </span>
+                        </div>
+
+                        <ul class="exp-extra mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                            <li><strong>Magna Infotech (Oct 2005 – Dec 2010):</strong> Led a 7-member team; introduced infrastructure virtualization including Domain Controllers, configured DR servers, administered Windows Server 2003, Exchange Server 2003/2007, SQL Server 2000/2005, DNS/DHCP/FTP, and Norton Ghost imaging.</li>
+                            <li><strong>Early Career Technician (Feb 1998 – Dec 2002):</strong> Assembled enterprise PCs/workstations, configured peer-to-peer LANs, deployed Windows 95/98/NT/2000/XP, and managed Symantec Antivirus security patching.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 6) CONTACT SECTION -->
+        <section id="contact" class="py-12 sm:py-24 bg-slate-100/60 dark:bg-slate-900/35 backdrop-blur-[1px] border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10">
+                    <!-- Left: Direct Contact Info & Copy Buttons -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <span class="text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold">06 / Get In Touch</span>
+                            <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+                                Let’s Connect
+                            </h2>
+                            <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Hiring for a <strong class="text-slate-900 dark:text-white">Senior Azure Solutions Architect, Windows Active Directory Lead, or Enterprise Infrastructure / SRE Manager</strong>? I am based in Hyderabad and available for immediate joining.
+                            </p>
+                        </div>
+
+                        <!-- Quick Copy Contact Cards -->
+                        <div class="space-y-3">
+                            <!-- Phone Card -->
+                            <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                                <div class="flex items-center gap-3.5 min-w-0">
+                                    <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                                        <i data-lucide="phone-call" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="text-xs text-slate-500 dark:text-slate-400">Mobile / WhatsApp</div>
+                                        <div class="font-mono font-semibold text-sm text-slate-900 dark:text-white truncate">+91 77806469XX</div>
+                                    </div>
+                                </div>
+                                <button onclick="copyText('77806469XX', 'Phone number')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors cursor-pointer shrink-0">
+                                    Copy
+                                </button>
+                            </div>
+
+                            <!-- Email Card -->
+                            <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                                <div class="flex items-center gap-3.5 min-w-0">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                        <i data-lucide="mail" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="text-xs text-slate-500 dark:text-slate-400">Email Address</div>
+                                        <div class="font-mono font-semibold text-sm text-slate-900 dark:text-white truncate">pavan@pavan-cloud.in</div>
+                                    </div>
+                                </div>
+                                <button onclick="copyText('pavan@pavan-cloud.in', 'Email address')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors cursor-pointer shrink-0">
+                                    Copy
+                                </button>
+                            </div>
+
+                            <!-- GitHub & Domain Card -->
+                            <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                                <div class="flex items-center gap-3.5 min-w-0">
+                                    <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 flex items-center justify-center shrink-0">
+                                        <i data-lucide="github" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="text-xs text-slate-500 dark:text-slate-400">GitHub &amp; Domain</div>
+                                        <div class="font-mono font-semibold text-sm text-slate-900 dark:text-white truncate">github.com/pavancloud1</div>
+                                    </div>
+                                </div>
+                                <a href="https://github.com/pavancloud1" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors shrink-0">
+                                    Open
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Interactive Message Form -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-8 shadow-sm space-y-5">
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                                Send a Direct Message
+                            </h3>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Your Name *</label>
+                                    <input type="text" id="sender-name" required placeholder="e.g. Kiran Kumar" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                </div>
+
+                                <div>
+                                    <label for="sender-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Work Email *</label>
+                                    <input type="email" id="sender-email" required placeholder="recruiter@company.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="sender-subject" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Role / Opportunity</label>
+                                <input type="text" id="sender-subject" placeholder="e.g. Senior Azure / Windows Active Directory Lead" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+
+                            <div>
+                                <label for="sender-message" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Message *</label>
+                                <textarea id="sender-message" rows="4" required placeholder="Hi Pavan, we reviewed your profile and would like to schedule an interview..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                                <span class="text-xs text-slate-500 dark:text-slate-400">
+                                    Hyderabad, India &bull; Available Immediately
+                                </span>
+                                <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-md shadow-brand-600/20 transition-all cursor-pointer">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                    <span>Send Message</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-slate-200 dark:border-slate-800 py-8 bg-white/75 dark:bg-slate-950/75 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400 text-center sm:text-left">
+            <div>
+                &copy; <span id="current-year">2026</span> <strong class="text-slate-800 dark:text-slate-200">Pavan Kumar Gurijala</strong> &bull; <span class="font-mono">pavan-cloud.in</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+                <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-400">About</a>
+                <a href="#certifications" class="hover:text-brand-600 dark:hover:text-brand-400">Certifications</a>
+                <a href="#skills" class="hover:text-brand-600 dark:hover:text-brand-400">Skills</a>
+                <a href="#experience" class="hover:text-brand-600 dark:hover:text-brand-400">Experience</a>
+                <a href="https://github.com/pavancloud1" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-brand-400">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Set Current Year dynamically
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // ---------------------------------------------------------
+        // 0. Animated Avatar Video, Unmute-by-Default & Mobile Fallback
+        // ---------------------------------------------------------
+        function updateAudioUI(isMuted) {
+            const mutedIcon = document.getElementById('avatar-icon-muted');
+            const unmutedIcon = document.getElementById('avatar-icon-unmuted');
+            const audioLabel = document.getElementById('avatar-audio-label');
+            if (!mutedIcon || !unmutedIcon) return;
+
+            if (isMuted) {
+                mutedIcon.classList.remove('hidden');
+                unmutedIcon.classList.add('hidden');
+                if (audioLabel) audioLabel.textContent = 'Tap Sound';
+            } else {
+                mutedIcon.classList.add('hidden');
+                unmutedIcon.classList.remove('hidden');
+                if (audioLabel) audioLabel.textContent = 'Live';
+            }
+        }
+
+        function initAvatarPlayback() {
+            const videoEl = document.getElementById('profile-avatar-video');
+            if (!videoEl) return;
+
+            // Attempt unmuted playback by default
+            videoEl.muted = false;
+            videoEl.volume = 1.0;
+            const playPromise = videoEl.play();
+
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    updateAudioUI(false);
+                }).catch(() => {
+                    // Mobile/Desktop browser blocked unmuted autoplay; start muted and unlock on first touch/click
+                    videoEl.muted = true;
+                    videoEl.play().catch(() => {});
+                    updateAudioUI(true);
+
+                    const unlockOnFirstInteraction = () => {
+                        if (videoEl.muted) {
+                            videoEl.muted = false;
+                            videoEl.volume = 1.0;
+                            videoEl.play().then(() => updateAudioUI(false)).catch(() => {});
+                        }
+                        document.removeEventListener('touchstart', unlockOnFirstInteraction);
+                        document.removeEventListener('click', unlockOnFirstInteraction);
+                    };
+                    document.addEventListener('touchstart', unlockOnFirstInteraction, { once: true });
+                    document.addEventListener('click', unlockOnFirstInteraction, { once: true });
+                });
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', initAvatarPlayback);
+
+        function handleProfileVideoError() {
+            const videoEl = document.getElementById('profile-avatar-video');
+            const audioBtn = document.getElementById('avatar-audio-btn');
+            const imgEl = document.getElementById('profile-photo-img');
+            if (videoEl) {
+                videoEl.classList.add('hidden');
+            }
+            if (audioBtn) {
+                audioBtn.classList.add('hidden');
+            }
+            if (imgEl) {
+                imgEl.classList.remove('hidden');
+            }
+        }
+
+        function toggleAvatarAudio() {
+            const videoEl = document.getElementById('profile-avatar-video');
+            if (!videoEl) return;
+
+            videoEl.muted = !videoEl.muted;
+            if (!videoEl.muted) {
+                videoEl.volume = 1.0;
+                videoEl.play();
+                updateAudioUI(false);
+                showToast('Avatar audio unmuted');
+            } else {
+                updateAudioUI(true);
+            }
+        }
+
+        function handleProfileImageError() {
+            const profileImgEl = document.getElementById('profile-photo-img');
+            const profileFallbackEl = document.getElementById('profile-photo-fallback');
+            if (profileImgEl) {
+                profileImgEl.classList.add('hidden');
+                profileImgEl.removeAttribute('src');
+            }
+            if (profileFallbackEl) {
+                profileFallbackEl.classList.remove('hidden');
+            }
+        }
+
+        // ---------------------------------------------------------
+        // 1. Dark / Light Mode Toggle with LocalStorage Persistence
+        // ---------------------------------------------------------
+        const htmlEl = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            htmlEl.classList.remove('dark');
+        } else {
+            htmlEl.classList.add('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+        // ---------------------------------------------------------
+        // 2. Mobile Navigation Menu Toggle
+        // ---------------------------------------------------------
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // ---------------------------------------------------------
+        // 3. Experience Expand / Collapse Toggle
+        // ---------------------------------------------------------
+        let allExpanded = true;
+        function toggleAllExperience() {
+            const extraBlocks = document.querySelectorAll('.exp-extra');
+            const btn = document.getElementById('toggle-all-exp-btn');
+            allExpanded = !allExpanded;
+            extraBlocks.forEach(block => {
+                block.classList.toggle('hidden', !allExpanded);
+            });
+            btn.innerHTML = allExpanded
+                ? '<i data-lucide="chevrons-up" class="w-4 h-4"></i><span>Compact Earlier Roles</span>'
+                : '<i data-lucide="chevrons-down" class="w-4 h-4"></i><span>Expand All Details</span>';
+            lucide.createIcons();
+        }
+
+        // ---------------------------------------------------------
+        // 4. Custom Toast Notification System (No alert())
+        // ---------------------------------------------------------
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const bgClass = type === 'success' 
+                ? 'bg-slate-900 dark:bg-slate-800 text-white border-emerald-500/50' 
+                : 'bg-rose-900 text-white border-rose-500/50';
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-lg text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0 ${bgClass}`;
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full shrink-0 ${type === 'success' ? 'bg-emerald-400' : 'bg-rose-400'}"></span>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // ---------------------------------------------------------
+        // 5. Copy-to-Clipboard Helper (iFrame-safe fallback)
+        // ---------------------------------------------------------
+        function copyText(text, label) {
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast(`${label} copied: ${text}`);
+            } catch (err) {
+                showToast(`Could not copy ${label}.`, 'error');
+            }
+        }
+
+        // ---------------------------------------------------------
+        // 6. Direct PDF Resume Download Helper
+        // ---------------------------------------------------------
+        function downloadResume() {
+            const link = document.createElement('a');
+            link.href = 'Pavan_kumar_Gurijala_infra_mgmt.pdf';
+            link.download = 'Pavan_kumar_Gurijala_infra_mgmt.pdf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Downloading Pavan_kumar_Gurijala_infra_mgmt.pdf...');
+        }
+
+        // ---------------------------------------------------------
+        // 7. Interactive Contact Form Handler
+        // ---------------------------------------------------------
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            const email = document.getElementById('sender-email').value.trim();
+            const subject = document.getElementById('sender-subject').value.trim() || 'Senior Azure / Infrastructure Opportunity';
+            const message = document.getElementById('sender-message').value.trim();
+
+            if (!name || !email || !message) {
+                showToast('Please fill in all required fields.', 'error');
+                return;
+            }
+
+            showToast(`Thank you, ${name}! Opening your email client to send message.`);
+            
+            const mailtoBody = encodeURIComponent(`Hi Pavan,
+
+${message}
+
+Best regards,
+${name}
+(${email})`);
+            const mailtoLink = `mailto:pavan@pavan-cloud.in?subject=${encodeURIComponent(subject)}&body=${mailtoBody}`;
+            
+            setTimeout(() => {
+                window.location.href = mailtoLink;
+            }, 600);
+
+            this.reset();
+        });
+    </script>
+
+    <!-- Animated Starfield & Constellation Background Script -->
+    <script>
+        (function () {
+            const canvas = document.getElementById('starfield-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [];
+            const mouse = { x: null, y: null, radius: 140 };
+
+            window.addEventListener('mousemove', (e) => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            });
+            window.addEventListener('mouseout', () => {
+                mouse.x = null;
+                mouse.y = null;
+            });
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                initParticles();
+            }
+
+            function initParticles() {
+                particles = [];
+                const count = Math.min(Math.floor((width * height) / 14000), 110);
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vx: (Math.random() - 0.5) * 0.35,
+                        vy: (Math.random() - 0.5) * 0.35,
+                        size: Math.random() * 1.8 + 0.6,
+                        twinkle: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                const isDark = document.documentElement.classList.contains('dark');
+                const starRGB = isDark ? '110, 231, 183' : '37, 99, 235';
+
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.twinkle += 0.02;
+
+                    if (p.x < 0) p.x = width;
+                    if (p.x > width) p.x = 0;
+                    if (p.y < 0) p.y = height;
+                    if (p.y > height) p.y = 0;
+
+                    const alpha = (isDark ? 0.45 : 0.25) + Math.sin(p.twinkle) * 0.25;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${starRGB}, ${Math.max(0.1, alpha)})`;
+                    ctx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dx = p.x - p2.x;
+                        const dy = p.y - p2.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 130) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(${starRGB}, ${(1 - dist / 130) * (isDark ? 0.22 : 0.12)})`;
+                            ctx.lineWidth = 0.7;
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.stroke();
+                        }
+                    }
+
+                    if (mouse.x !== null && mouse.y !== null) {
+                        const dx = p.x - mouse.x;
+                        const dy = p.y - mouse.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < mouse.radius) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(${starRGB}, ${(1 - dist / mouse.radius) * 0.35})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(mouse.x, mouse.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            animate();
+        })();
+    </script>
+</body>
+</html>
