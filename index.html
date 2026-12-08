@@ -126,7 +126,7 @@
                         <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                     </a>
 
-                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                 </div>
@@ -134,13 +134,13 @@
         </div>
 
         <!-- Mobile Dropdown Navigation -->
-        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1">
-            <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
-            <a href="#certifications" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Certifications</a>
-            <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Skills</a>
-            <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Projects</a>
-            <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Experience</a>
-            <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-brand-600 dark:text-brand-400 font-semibold">Contact</a>
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1 shadow-lg">
+            <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+            <a href="#certifications" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Certifications</a>
+            <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Skills</a>
+            <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Projects</a>
+            <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Experience</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-brand-600 dark:text-brand-400 font-semibold">Contact</a>
         </div>
     </header>
 
@@ -149,98 +149,61 @@
         <section class="relative overflow-hidden bg-grid-pattern border-b border-slate-200/70 dark:border-slate-800/70">
             <div class="absolute inset-0 bg-gradient-to-b from-brand-500/5 via-transparent to-transparent pointer-events-none"></div>
             
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 relative">
-                <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 lg:py-20 relative">
+                <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 lg:gap-10">
                     
-                    <!-- Left Hero Content -->
-                    <div class="flex-1 max-w-2xl">
-                        <!-- Availability & Certification Badges -->
-                        <div class="flex flex-wrap items-center gap-2.5">
-                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
+                    <!-- Right Column on Desktop / TOP FIRST on Mobile: Animated Video Avatar + Terminal Snapshot -->
+                    <div class="order-first lg:order-last w-full lg:w-[29rem] shrink-0 space-y-4 sm:space-y-5">
+                        <!-- TOP ANIMATED AVATAR CARD -->
+                        <div class="relative rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-6 shadow-lg backdrop-blur-sm">
+                            <!-- Floating Unmute Prompt Pill (visible while muted) -->
+                            <button
+                                id="floating-unmute-prompt"
+                                type="button"
+                                onclick="toggleAvatarAudio()"
+                                class="hidden absolute -top-3.5 right-4 z-20 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold shadow-md shadow-brand-600/30 border border-brand-400/50 animate-bounce cursor-pointer"
+                            >
                                 <span class="relative flex h-2 w-2">
-                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-300"></span>
                                 </span>
-                                Available for Immediate Joining (LWD: 18 Sep 2026)
-                            </div>
-
-                            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/25 text-brand-700 dark:text-brand-300 text-xs font-semibold">
-                                <i data-lucide="award" class="w-3.5 h-3.5"></i>
-                                <span>Azure Solutions Architect Expert (AZ-305)</span>
-                            </div>
-                        </div>
-
-                        <!-- Name & Headline -->
-                        <h1 class="mt-5 text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
-                            Pavan Kumar Gurijala
-                        </h1>
-                        <p class="mt-2.5 text-lg sm:text-2xl font-semibold text-brand-600 dark:text-brand-400">
-                            Senior Azure &amp; Infrastructure Engineer
-                        </p>
-
-                        <!-- Concise Summary -->
-                        <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                            Microsoft Certified Azure Infrastructure &amp; Windows Engineering leader with <strong class="text-slate-900 dark:text-white font-semibold">20+ years of experience</strong> across Windows Server Administration (up to 95,000+ server fleets), Active Directory, Azure Cloud, Terraform IaC, Patch &amp; Vulnerability Management (Tenable, SCCM/MECM, Tanium, BigFix), Microsoft 365, and global banking operations.
-                        </p>
-
-                        <!-- Client Logos / Enterprise Pedigree Pill Strip -->
-                        <div class="mt-5 flex flex-wrap items-center gap-2 text-xs font-mono text-slate-600 dark:text-slate-400">
-                            <span class="text-slate-400 dark:text-slate-500">Enterprise Pedigree:</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-semibold text-slate-800 dark:text-slate-200">JPMorgan Chase</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-semibold text-slate-800 dark:text-slate-200">IBM</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-semibold text-slate-800 dark:text-slate-200">Microsoft</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-semibold text-slate-800 dark:text-slate-200">Mizuho Bank</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-semibold text-slate-800 dark:text-slate-200">State Street Bank</span>
-                        </div>
-
-                        <!-- Location & Quick Contact Meta -->
-                        <div class="mt-6 flex flex-wrap items-center gap-y-2 gap-x-5 text-sm text-slate-600 dark:text-slate-400">
-                            <span class="inline-flex items-center gap-1.5">
-                                <i data-lucide="map-pin" class="w-4 h-4 text-brand-500"></i>
-                                Hyderabad, India
-                            </span>
-                            <button onclick="copyText('77806469XX', 'Phone number')" class="inline-flex items-center gap-1.5 hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer" title="Click to copy phone">
-                                <i data-lucide="phone" class="w-4 h-4 text-brand-500"></i>
-                                +91 77806469XX
+                                <span>Tap anywhere to hear Pavan's intro</span>
                             </button>
-                            <button onclick="copyText('pavan@pavan-cloud.in', 'Email address')" class="inline-flex items-center gap-1.5 hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer" title="Click to copy email">
-                                <i data-lucide="mail" class="w-4 h-4 text-brand-500"></i>
-                                pavan@pavan-cloud.in
-                            </button>
-                        </div>
-
-                        <!-- Primary CTA Buttons -->
-                        <div class="mt-8 flex flex-wrap items-center gap-3.5 no-print">
-                            <a href="Pavan_kumar_Gurijala_infra_mgmt.pdf" download="Pavan_kumar_Gurijala_infra_mgmt.pdf" onclick="showToast('Downloading Pavan_kumar_Gurijala_infra_mgmt.pdf...')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-md shadow-brand-600/20 transition-all cursor-pointer">
-                                <i data-lucide="download" class="w-4 h-4"></i>
-                                <span>Download Full Resume</span>
-                            </a>
-
-                            <a href="https://github.com/pavancloud1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-sm border border-slate-200 dark:border-slate-700 shadow-sm transition-all">
-                                <i data-lucide="github" class="w-4 h-4"></i>
-                                <span>GitHub (pavancloud1)</span>
-                            </a>
-
-                            <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-200/70 dark:bg-slate-800/70 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm transition-all">
-                                <i data-lucide="send" class="w-4 h-4"></i>
-                                <span>Contact Me</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Right Column: Top-Right Passport Portrait + Terminal Snapshot -->
-                    <div class="w-full lg:w-[29rem] shrink-0 space-y-5">
-                        <!-- TOP-RIGHT PASSPORT PHOTO CARD -->
-                        <div class="rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-lg backdrop-blur-sm">
-                            <div class="flex items-center gap-5">
-                                <!-- Passport-Size Portrait Frame (3.5 : 4.5 proportion, cropped cleanly around head & shoulders) -->
+                            <div class="flex items-center gap-4 sm:gap-5">
+                                <!-- Animated Video Avatar Frame (3.5 : 4.5 proportion) -->
                                 <div class="relative group w-28 h-36 sm:w-[7.75rem] sm:h-[9.75rem] rounded-xl overflow-hidden shrink-0 border-2 border-brand-500/50 dark:border-brand-400/50 bg-[#e8dfd5] shadow-md">
-                                    <!-- Uploaded Passport Portrait (0123445.jpg) -->
+                                    <video
+                                        id="profile-avatar-video"
+                                        src="avatar.mp4"
+                                        poster="0123445.jpg"
+                                        autoplay
+                                        loop
+                                        playsinline
+                                        onclick="toggleAvatarAudio()"
+                                        class="w-full h-full object-cover object-top cursor-pointer"
+                                        onerror="handleProfileVideoError()"
+                                    ></video>
+
+                                    <!-- Unmute / Mute Toggle Button -->
+                                    <button
+                                        id="avatar-audio-btn"
+                                        type="button"
+                                        onclick="toggleAvatarAudio()"
+                                        aria-label="Toggle Avatar Audio"
+                                        title="Tap to Unmute / Mute"
+                                        class="absolute bottom-1.5 right-1.5 z-10 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-950/80 hover:bg-brand-600 text-white backdrop-blur-sm border border-white/20 shadow-sm transition-colors cursor-pointer"
+                                    >
+                                        <i id="avatar-icon-muted" data-lucide="volume-x" class="w-3.5 h-3.5 text-rose-400"></i>
+                                        <i id="avatar-icon-unmuted" data-lucide="volume-2" class="w-3.5 h-3.5 hidden text-emerald-400"></i>
+                                        <span id="avatar-audio-label" class="text-[10px] font-mono font-semibold tracking-tight">Sound</span>
+                                    </button>
+
+                                    <!-- Fallback Static Portrait (0123445.jpg) -->
                                     <img
                                         id="profile-photo-img"
                                         src="0123445.jpg"
                                         alt="Pavan Kumar Gurijala - Passport Portrait"
-                                        class="w-full h-full passport-photo-crop"
+                                        class="hidden w-full h-full passport-photo-crop"
                                         onerror="handleProfileImageError()"
                                     />
 
@@ -252,31 +215,29 @@
                                         </svg>
                                         <span class="text-[11px] font-mono font-bold tracking-wider uppercase mt-1 text-brand-100">PKG</span>
                                     </div>
-
                                 </div>
 
-                                <!-- Executive Credentials & Photo Controls -->
+                                <!-- Executive Credentials -->
                                 <div class="flex-1 min-w-0">
-                                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-brand-50 dark:bg-brand-950/80 border border-brand-200/70 dark:border-brand-800/60 text-[11px] font-mono font-semibold text-brand-700 dark:text-brand-300">
-                                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                                        <span>AZ-305 &bull; AZ-104 &bull; AZ-800</span>
+                                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-brand-50 dark:bg-brand-950/80 border border-brand-200/70 dark:border-brand-800/60 text-[10px] sm:text-[11px] font-mono font-semibold text-brand-700 dark:text-brand-300">
+                                        <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0"></i>
+                                        <span class="truncate">AZ-305 &bull; AZ-104 &bull; AZ-800</span>
                                     </div>
-                                    <h2 class="mt-2 font-bold text-slate-900 dark:text-white text-lg sm:text-xl leading-tight">
+                                    <h2 class="mt-2 font-bold text-slate-900 dark:text-white text-base sm:text-xl leading-tight">
                                         Pavan Kumar Gurijala
                                     </h2>
-                                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
                                         M.Sc. (IT) &bull; MCSE &bull; ITIL v3
                                     </p>
-                                    <p class="text-xs font-mono text-emerald-600 dark:text-emerald-400 mt-1">
+                                    <p class="text-[11px] sm:text-xs font-mono text-emerald-600 dark:text-emerald-400 mt-1">
                                         20+ Yrs Enterprise Infra
                                     </p>
-
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Terminal / Infrastructure Snapshot Card -->
-                        <div class="rounded-2xl bg-slate-900 dark:bg-slate-900/95 border border-slate-800 shadow-xl overflow-hidden text-slate-200">
+                        <!-- Terminal / Infrastructure Snapshot Card (Hidden on small mobile screens to keep hero compact, visible from sm upwards) -->
+                        <div class="hidden sm:block rounded-2xl bg-slate-900 dark:bg-slate-900/95 border border-slate-800 shadow-xl overflow-hidden text-slate-200">
                             <!-- Terminal Header -->
                             <div class="flex items-center justify-between px-4 py-2.5 bg-slate-950/70 border-b border-slate-800">
                                 <div class="flex items-center gap-1.5">
@@ -319,13 +280,102 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- Left Hero Content on Desktop / Below Video on Mobile -->
+                    <div class="order-last lg:order-first flex-1 max-w-2xl">
+                        <!-- Availability & Certification Badges -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
+                                <span class="relative flex h-2 w-2 shrink-0">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                                </span>
+                                <span>Immediate Joining (LWD: 18 Sep 2026)</span>
+                            </div>
+
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/25 text-brand-700 dark:text-brand-300 text-xs font-semibold">
+                                <i data-lucide="award" class="w-3.5 h-3.5 shrink-0"></i>
+                                <span>Azure Solutions Architect Expert (AZ-305)</span>
+                            </div>
+                        </div>
+
+                        <!-- Name & Headline -->
+                        <h1 class="mt-4 sm:mt-5 text-2xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+                            Pavan Kumar Gurijala
+                        </h1>
+                        <p class="mt-2 text-base sm:text-2xl font-semibold text-brand-600 dark:text-brand-400">
+                            Senior Azure &amp; Infrastructure Engineer
+                        </p>
+
+                        <!-- Concise Summary -->
+                        <p class="mt-4 sm:mt-5 text-sm sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Microsoft Certified Azure Infrastructure &amp; Windows Engineering leader with <strong class="text-slate-900 dark:text-white font-semibold">20+ years of experience</strong> across Windows Server Administration (up to 95,000+ server fleets), Active Directory, Azure Cloud, Terraform IaC, Patch &amp; Vulnerability Management (Tenable, SCCM/MECM, Tanium, BigFix), Microsoft 365, and global banking operations.
+                        </p>
+
+                        <!-- Compact Mobile Quick-Stats Grid (Visible only on xs mobile) -->
+                        <div class="mt-4 grid grid-cols-2 gap-2 sm:hidden font-mono">
+                            <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <div class="text-sm font-bold text-slate-900 dark:text-white font-sans">20+ Years</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400">Windows &amp; Azure Infra</div>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <div class="text-sm font-bold text-brand-600 dark:text-brand-400 font-sans">95,000+</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400">Servers Supported</div>
+                            </div>
+                        </div>
+
+                        <!-- Client Logos / Enterprise Pedigree Pill Strip -->
+                        <div class="mt-5 flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-mono text-slate-600 dark:text-slate-400">
+                            <span class="text-slate-400 dark:text-slate-500 w-full sm:w-auto">Enterprise Pedigree:</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-semibold text-slate-800 dark:text-slate-200">JPMorgan Chase</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-semibold text-slate-800 dark:text-slate-200">IBM</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-semibold text-slate-800 dark:text-slate-200">Microsoft</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-semibold text-slate-800 dark:text-slate-200">Mizuho Bank</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-semibold text-slate-800 dark:text-slate-200">State Street Bank</span>
+                        </div>
+
+                        <!-- Location & Quick Contact Meta -->
+                        <div class="mt-5 sm:mt-6 flex flex-wrap items-center gap-y-2.5 gap-x-5 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                            <span class="inline-flex items-center gap-1.5">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-brand-500 shrink-0"></i>
+                                Hyderabad, India
+                            </span>
+                            <button onclick="copyText('77806469XX', 'Phone number')" class="inline-flex items-center gap-1.5 hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer" title="Click to copy phone">
+                                <i data-lucide="phone" class="w-4 h-4 text-brand-500 shrink-0"></i>
+                                +91 77806469XX
+                            </button>
+                            <button onclick="copyText('pavan@pavan-cloud.in', 'Email address')" class="inline-flex items-center gap-1.5 hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer" title="Click to copy email">
+                                <i data-lucide="mail" class="w-4 h-4 text-brand-500 shrink-0"></i>
+                                pavan@pavan-cloud.in
+                            </button>
+                        </div>
+
+                        <!-- Primary CTA Buttons -->
+                        <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 no-print">
+                            <a href="Pavan_kumar_Gurijala_infra_mgmt.pdf" download="Pavan_kumar_Gurijala_infra_mgmt.pdf" onclick="showToast('Downloading Pavan_kumar_Gurijala_infra_mgmt.pdf...')" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-md shadow-brand-600/20 transition-all cursor-pointer">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                <span>Download Full Resume</span>
+                            </a>
+
+                            <a href="https://github.com/pavancloud1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-sm border border-slate-200 dark:border-slate-700 shadow-sm transition-all">
+                                <i data-lucide="github" class="w-4 h-4"></i>
+                                <span>GitHub (pavancloud1)</span>
+                            </a>
+
+                            <a href="#contact" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-200/70 dark:bg-slate-800/70 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm transition-all">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Contact Me</span>
+                            </a>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
 
         <!-- 1) ABOUT ME SECTION -->
-        <section id="about" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row gap-10 items-start">
+        <section id="about" class="py-12 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row gap-8 md:gap-10 items-start">
                 <div class="md:w-1/3">
                     <span class="text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold">01 / Executive Profile</span>
                     <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
@@ -334,7 +384,7 @@
                     <div class="mt-3 w-12 h-1 rounded-full bg-brand-600"></div>
                 </div>
 
-                <div class="md:w-2/3 space-y-4 text-slate-600 dark:text-slate-300 text-base leading-relaxed">
+                <div class="md:w-2/3 space-y-4 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
                     <p>
                         I am a <strong class="text-slate-900 dark:text-white font-semibold">Microsoft Certified Azure Solutions Architect Expert (AZ-305)</strong> and <strong class="text-slate-900 dark:text-white font-semibold">Senior Windows &amp; Azure Infrastructure Engineer</strong> with <strong class="text-slate-900 dark:text-white font-semibold">20+ years of experience</strong> managing mission-critical enterprise environments and global banking infrastructures.
                     </p>
@@ -376,7 +426,7 @@
         </section>
 
         <!-- 2) CERTIFICATIONS & EDUCATION SECTION -->
-        <section id="certifications" class="py-16 sm:py-20 bg-slate-100/60 dark:bg-slate-900/35 backdrop-blur-[1px] border-y border-slate-200/70 dark:border-slate-800/70">
+        <section id="certifications" class="py-12 sm:py-20 bg-slate-100/60 dark:bg-slate-900/35 backdrop-blur-[1px] border-y border-slate-200/70 dark:border-slate-800/70">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="max-w-2xl">
                     <span class="text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold">02 / Credentials &amp; Academics</span>
@@ -386,7 +436,7 @@
                 </div>
 
                 <!-- Certifications Grid -->
-                <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                     <!-- AZ-305 -->
                     <div class="rounded-2xl bg-white dark:bg-slate-900 border-2 border-brand-500/40 dark:border-brand-500/40 p-5 shadow-sm relative overflow-hidden">
                         <div class="flex items-center justify-between mb-3">
@@ -467,20 +517,20 @@
                             <h3 class="font-bold text-slate-900 dark:text-white text-sm">Additional Technical Qualifications</h3>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300">
-                            <div class="flex items-center gap-2">
-                                <span class="w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>
+                            <div class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0 mt-1.5"></span>
                                 <span><strong>Computer Applications</strong> – ETDC, Dept. of Electronics, Govt. of India (1996)</span>
                             </div>
-                            <div class="flex items-center gap-2">
-                                <span class="w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>
+                            <div class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0 mt-1.5"></span>
                                 <span><strong>UNIX Systems</strong> – Advanced Training Institute for Electronics &amp; Process Instrumentation (1998)</span>
                             </div>
-                            <div class="flex items-center gap-2">
-                                <span class="w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>
+                            <div class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0 mt-1.5"></span>
                                 <span><strong>C Language</strong> – University College of Engineering, Osmania University (1998)</span>
                             </div>
-                            <div class="flex items-center gap-2">
-                                <span class="w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>
+                            <div class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0 mt-1.5"></span>
                                 <span><strong>Oracle 7.3 with Developer 2000</strong> – Electronics Corporation of India Ltd (ECIL) (1999)</span>
                             </div>
                         </div>
@@ -490,7 +540,7 @@
         </section>
 
         <!-- 3) CORE TECHNICAL SKILLS SECTION -->
-        <section id="skills" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="skills" class="py-12 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-2xl">
                 <span class="text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold">03 / Technical Stack</span>
                 <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
@@ -501,11 +551,11 @@
                 </p>
             </div>
 
-            <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                 <!-- Category 1: Azure Compute & Networking -->
-                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm hover:shadow-md transition-shadow">
+                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-xl bg-brand-600/10 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                        <div class="w-10 h-10 rounded-xl bg-brand-600/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
                             <i data-lucide="cloud" class="w-5 h-5"></i>
                         </div>
                         <div>
@@ -526,9 +576,9 @@
                 </div>
 
                 <!-- Category 2: IaC, Automation & CI/CD -->
-                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm hover:shadow-md transition-shadow">
+                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-xl bg-sky-600/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                        <div class="w-10 h-10 rounded-xl bg-sky-600/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
                             <i data-lucide="terminal" class="w-5 h-5"></i>
                         </div>
                         <div>
@@ -548,9 +598,9 @@
                 </div>
 
                 <!-- Category 3: Microsoft Platforms & Identity -->
-                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm hover:shadow-md transition-shadow">
+                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-600/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                             <i data-lucide="server" class="w-5 h-5"></i>
                         </div>
                         <div>
@@ -571,9 +621,9 @@
                 </div>
 
                 <!-- Category 4: Patch & Vulnerability Management -->
-                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm hover:shadow-md transition-shadow">
+                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-xl bg-rose-600/10 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+                        <div class="w-10 h-10 rounded-xl bg-rose-600/10 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
                             <i data-lucide="shield-check" class="w-5 h-5"></i>
                         </div>
                         <div>
@@ -594,9 +644,9 @@
                 </div>
 
                 <!-- Category 5: Observability & Diagnostics -->
-                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm hover:shadow-md transition-shadow">
+                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-xl bg-amber-600/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                        <div class="w-10 h-10 rounded-xl bg-amber-600/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                             <i data-lucide="activity" class="w-5 h-5"></i>
                         </div>
                         <div>
@@ -616,9 +666,9 @@
                 </div>
 
                 <!-- Category 6: SRE Operations, Backup & Hardware -->
-                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm hover:shadow-md transition-shadow">
+                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-xl bg-indigo-600/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-600/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
                             <i data-lucide="hard-drive" class="w-5 h-5"></i>
                         </div>
                         <div>
@@ -639,7 +689,7 @@
         </section>
 
         <!-- 4) FEATURED HANDS-ON CLOUD & DEVOPS PROJECTS SECTION -->
-        <section id="projects" class="py-16 sm:py-24 bg-slate-100/60 dark:bg-slate-900/35 backdrop-blur-[1px] border-y border-slate-200/70 dark:border-slate-800/70">
+        <section id="projects" class="py-12 sm:py-24 bg-slate-100/60 dark:bg-slate-900/35 backdrop-blur-[1px] border-y border-slate-200/70 dark:border-slate-800/70">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                     <div>
@@ -654,9 +704,9 @@
                     </a>
                 </div>
 
-                <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <!-- Project 1 (Exact from Resume) -->
-                    <article class="flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-7 shadow-sm hover:border-brand-500/60 transition-all">
+                <div class="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Project 1 -->
+                    <article class="flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-7 shadow-sm hover:border-brand-500/60 transition-all">
                         <div>
                             <div class="flex items-center justify-between mb-4">
                                 <span class="px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400">
@@ -688,8 +738,8 @@
                         </div>
                     </article>
 
-                    <!-- Project 2 (Exact from Resume) -->
-                    <article class="flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-7 shadow-sm hover:border-brand-500/60 transition-all">
+                    <!-- Project 2 -->
+                    <article class="flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-7 shadow-sm hover:border-brand-500/60 transition-all">
                         <div>
                             <div class="flex items-center justify-between mb-4">
                                 <span class="px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400">
@@ -725,7 +775,7 @@
         </section>
 
         <!-- 5) COMPLETE CAREER EXPERIENCE TIMELINE SECTION -->
-        <section id="experience" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="experience" class="py-12 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div class="max-w-2xl">
                     <span class="text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold">05 / Career History (1998 – 2026)</span>
@@ -737,22 +787,22 @@
                     </p>
                 </div>
                 <button onclick="toggleAllExperience()" id="toggle-all-exp-btn" class="no-print self-start sm:self-end inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
-                    <i data-lucide="chevrons-down" class="w-4 h-4"></i>
-                    <span>Expand All Details</span>
+                    <i data-lucide="chevrons-up" class="w-4 h-4"></i>
+                    <span>Compact Earlier Roles</span>
                 </button>
             </div>
 
             <!-- Vertical Timeline -->
-            <div class="mt-12 relative border-l-2 border-slate-300 dark:border-slate-700 ml-3 sm:ml-6 space-y-8">
+            <div class="mt-10 sm:mt-12 relative border-l-2 border-slate-300 dark:border-slate-700 ml-2 sm:ml-6 space-y-6 sm:space-y-8">
                 
                 <!-- 1. SYNECHRON (Mizuho Bank) -->
-                <div class="relative pl-7 sm:pl-10">
+                <div class="relative pl-5 sm:pl-10">
                     <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-brand-600 ring-4 ring-white dark:ring-slate-950"></span>
-                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm">
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
                         <div class="flex flex-wrap items-start justify-between gap-2">
                             <div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                                         Synechron
                                     </h3>
                                     <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800/60">
@@ -788,13 +838,13 @@
                 </div>
 
                 <!-- 2. CLOUD4C (A CtrlS Company) -->
-                <div class="relative pl-7 sm:pl-10">
+                <div class="relative pl-5 sm:pl-10">
                     <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
-                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm">
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
                         <div class="flex flex-wrap items-start justify-between gap-2">
                             <div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                                         Cloud4C (A CtrlS Company)
                                     </h3>
                                     <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
@@ -819,13 +869,13 @@
                 </div>
 
                 <!-- 3. MINDTREE (Microsoft Azure Data Center Support) -->
-                <div class="relative pl-7 sm:pl-10">
+                <div class="relative pl-5 sm:pl-10">
                     <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
-                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm">
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
                         <div class="flex flex-wrap items-start justify-between gap-2">
                             <div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                                         Mindtree (A Larsen &amp; Toubro Group Company)
                                     </h3>
                                     <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/60">
@@ -850,13 +900,13 @@
                 </div>
 
                 <!-- 4. IBM (State Street Bank / IOL) -->
-                <div class="relative pl-7 sm:pl-10">
+                <div class="relative pl-5 sm:pl-10">
                     <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
-                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm">
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
                         <div class="flex flex-wrap items-start justify-between gap-2">
                             <div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                                         IBM
                                     </h3>
                                     <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60">
@@ -881,13 +931,13 @@
                 </div>
 
                 <!-- 5. JPMORGAN CHASE -->
-                <div class="relative pl-7 sm:pl-10">
+                <div class="relative pl-5 sm:pl-10">
                     <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
-                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm">
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
                         <div class="flex flex-wrap items-start justify-between gap-2">
                             <div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                                         JPMorgan Chase
                                     </h3>
                                     <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800/60">
@@ -911,14 +961,14 @@
                     </div>
                 </div>
 
-                <!-- 6. IBM (Irving Oil, IHG UK, British Petroleum UK) - Collapsible Details -->
-                <div class="relative pl-7 sm:pl-10">
+                <!-- 6. IBM (Irving Oil, IHG UK, British Petroleum UK) -->
+                <div class="relative pl-5 sm:pl-10">
                     <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
-                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm">
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
                         <div class="flex flex-wrap items-start justify-between gap-2">
                             <div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                                         IBM
                                     </h3>
                                     <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
@@ -942,13 +992,13 @@
                 </div>
 
                 <!-- 7. VALUELABS (Celgene Corporation) -->
-                <div class="relative pl-7 sm:pl-10">
+                <div class="relative pl-5 sm:pl-10">
                     <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
-                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm">
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
                         <div class="flex flex-wrap items-start justify-between gap-2">
                             <div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                                         ValueLabs
                                     </h3>
                                     <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
@@ -972,13 +1022,13 @@
                 </div>
 
                 <!-- 8. MAGNA INFOTECH & EARLY CAREER FOUNDATION -->
-                <div class="relative pl-7 sm:pl-10">
+                <div class="relative pl-5 sm:pl-10">
                     <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
-                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm">
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
                         <div class="flex flex-wrap items-start justify-between gap-2">
                             <div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                                         Magna Infotech &amp; Early Career Hardware/Systems Foundation
                                     </h3>
                                 </div>
@@ -1002,9 +1052,9 @@
         </section>
 
         <!-- 6) CONTACT SECTION -->
-        <section id="contact" class="py-16 sm:py-24 bg-slate-100/60 dark:bg-slate-900/35 backdrop-blur-[1px] border-t border-slate-200/70 dark:border-slate-800/70">
+        <section id="contact" class="py-12 sm:py-24 bg-slate-100/60 dark:bg-slate-900/35 backdrop-blur-[1px] border-t border-slate-200/70 dark:border-slate-800/70">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10">
                     <!-- Left: Direct Contact Info & Copy Buttons -->
                     <div class="lg:col-span-5 space-y-6">
                         <div>
@@ -1020,49 +1070,49 @@
                         <!-- Quick Copy Contact Cards -->
                         <div class="space-y-3">
                             <!-- Phone Card -->
-                            <div class="flex items-center justify-between p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
-                                <div class="flex items-center gap-3.5">
-                                    <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                            <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                                <div class="flex items-center gap-3.5 min-w-0">
+                                    <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
                                         <i data-lucide="phone-call" class="w-5 h-5"></i>
                                     </div>
-                                    <div>
+                                    <div class="min-w-0">
                                         <div class="text-xs text-slate-500 dark:text-slate-400">Mobile / WhatsApp</div>
-                                        <div class="font-mono font-semibold text-sm text-slate-900 dark:text-white">+91 77806469XX</div>
+                                        <div class="font-mono font-semibold text-sm text-slate-900 dark:text-white truncate">+91 77806469XX</div>
                                     </div>
                                 </div>
-                                <button onclick="copyText('77806469XX', 'Phone number')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
+                                <button onclick="copyText('77806469XX', 'Phone number')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors cursor-pointer shrink-0">
                                     Copy
                                 </button>
                             </div>
 
                             <!-- Email Card -->
-                            <div class="flex items-center justify-between p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
-                                <div class="flex items-center gap-3.5">
-                                    <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                            <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                                <div class="flex items-center gap-3.5 min-w-0">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                                         <i data-lucide="mail" class="w-5 h-5"></i>
                                     </div>
-                                    <div>
+                                    <div class="min-w-0">
                                         <div class="text-xs text-slate-500 dark:text-slate-400">Email Address</div>
-                                        <div class="font-mono font-semibold text-sm text-slate-900 dark:text-white">pavan@pavan-cloud.in</div>
+                                        <div class="font-mono font-semibold text-sm text-slate-900 dark:text-white truncate">pavan@pavan-cloud.in</div>
                                     </div>
                                 </div>
-                                <button onclick="copyText('pavan@pavan-cloud.in', 'Email address')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
+                                <button onclick="copyText('pavan@pavan-cloud.in', 'Email address')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors cursor-pointer shrink-0">
                                     Copy
                                 </button>
                             </div>
 
                             <!-- GitHub & Domain Card -->
-                            <div class="flex items-center justify-between p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
-                                <div class="flex items-center gap-3.5">
-                                    <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 flex items-center justify-center">
+                            <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                                <div class="flex items-center gap-3.5 min-w-0">
+                                    <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 flex items-center justify-center shrink-0">
                                         <i data-lucide="github" class="w-5 h-5"></i>
                                     </div>
-                                    <div>
+                                    <div class="min-w-0">
                                         <div class="text-xs text-slate-500 dark:text-slate-400">GitHub &amp; Domain</div>
-                                        <div class="font-mono font-semibold text-sm text-slate-900 dark:text-white">github.com/pavancloud1</div>
+                                        <div class="font-mono font-semibold text-sm text-slate-900 dark:text-white truncate">github.com/pavancloud1</div>
                                     </div>
                                 </div>
-                                <a href="https://github.com/pavancloud1" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors">
+                                <a href="https://github.com/pavancloud1" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors shrink-0">
                                     Open
                                 </a>
                             </div>
@@ -1071,7 +1121,7 @@
 
                     <!-- Right: Interactive Message Form -->
                     <div class="lg:col-span-7">
-                        <form id="contact-form" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+                        <form id="contact-form" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-8 shadow-sm space-y-5">
                             <h3 class="text-lg font-bold text-slate-900 dark:text-white">
                                 Send a Direct Message
                             </h3>
@@ -1098,11 +1148,11 @@
                                 <textarea id="sender-message" rows="4" required placeholder="Hi Pavan, we reviewed your profile and would like to schedule an interview..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
                             </div>
 
-                            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
                                 <span class="text-xs text-slate-500 dark:text-slate-400">
                                     Hyderabad, India &bull; Available Immediately
                                 </span>
-                                <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-md shadow-brand-600/20 transition-all cursor-pointer">
+                                <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-md shadow-brand-600/20 transition-all cursor-pointer">
                                     <i data-lucide="send" class="w-4 h-4"></i>
                                     <span>Send Message</span>
                                 </button>
@@ -1116,11 +1166,11 @@
 
     <!-- Footer -->
     <footer class="relative z-10 border-t border-slate-200 dark:border-slate-800 py-8 bg-white/75 dark:bg-slate-950/75 backdrop-blur-sm">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400 text-center sm:text-left">
             <div>
                 &copy; <span id="current-year">2026</span> <strong class="text-slate-800 dark:text-slate-200">Pavan Kumar Gurijala</strong> &bull; <span class="font-mono">pavan-cloud.in</span>
             </div>
-            <div class="flex items-center gap-5">
+            <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
                 <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-400">About</a>
                 <a href="#certifications" class="hover:text-brand-600 dark:hover:text-brand-400">Certifications</a>
                 <a href="#skills" class="hover:text-brand-600 dark:hover:text-brand-400">Skills</a>
@@ -1139,8 +1189,115 @@
         document.getElementById('current-year').textContent = new Date().getFullYear();
 
         // ---------------------------------------------------------
-        // 0. Static Passport Portrait Fallback Handler
+        // 0. Animated Avatar Video, Unmute-by-Default & Mobile Fallback
         // ---------------------------------------------------------
+        function updateAudioUI(isMuted) {
+            const mutedIcon = document.getElementById('avatar-icon-muted');
+            const unmutedIcon = document.getElementById('avatar-icon-unmuted');
+            const audioLabel = document.getElementById('avatar-audio-label');
+            const audioBtn = document.getElementById('avatar-audio-btn');
+            const floatingPrompt = document.getElementById('floating-unmute-prompt');
+            if (!mutedIcon || !unmutedIcon) return;
+
+            if (isMuted) {
+                mutedIcon.classList.remove('hidden');
+                unmutedIcon.classList.add('hidden');
+                if (audioLabel) audioLabel.textContent = 'Tap Sound';
+                if (audioBtn) audioBtn.classList.add('ring-2', 'ring-brand-400', 'animate-pulse');
+                if (floatingPrompt) floatingPrompt.classList.remove('hidden');
+            } else {
+                mutedIcon.classList.add('hidden');
+                unmutedIcon.classList.remove('hidden');
+                if (audioLabel) audioLabel.textContent = 'Live';
+                if (audioBtn) audioBtn.classList.remove('ring-2', 'ring-brand-400', 'animate-pulse');
+                if (floatingPrompt) floatingPrompt.classList.add('hidden');
+            }
+        }
+
+        function initAvatarPlayback() {
+            const videoEl = document.getElementById('profile-avatar-video');
+            if (!videoEl) return;
+
+            videoEl.defaultMuted = false;
+            videoEl.muted = false;
+            videoEl.removeAttribute('muted');
+            videoEl.volume = 1.0;
+
+            const tryUnmutedPlay = () => {
+                videoEl.muted = false;
+                videoEl.volume = 1.0;
+                const playPromise = videoEl.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        updateAudioUI(false);
+                        removeUnlockListeners();
+                    }).catch(() => {
+                        // Browser autoplay policy blocked unmuted audio until first user gesture
+                        videoEl.muted = true;
+                        videoEl.play().catch(() => {});
+                        updateAudioUI(true);
+                    });
+                }
+            };
+
+            const unlockOnInteraction = () => {
+                videoEl.muted = false;
+                videoEl.volume = 1.0;
+                videoEl.play().then(() => {
+                    updateAudioUI(false);
+                    removeUnlockListeners();
+                }).catch(() => {});
+            };
+
+            const unlockEvents = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'];
+            function removeUnlockListeners() {
+                unlockEvents.forEach(evt => document.removeEventListener(evt, unlockOnInteraction, { capture: true }));
+            }
+            unlockEvents.forEach(evt => document.addEventListener(evt, unlockOnInteraction, { capture: true, passive: true }));
+
+            tryUnmutedPlay();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initAvatarPlayback);
+        } else {
+            initAvatarPlayback();
+        }
+
+        function handleProfileVideoError() {
+            const videoEl = document.getElementById('profile-avatar-video');
+            const audioBtn = document.getElementById('avatar-audio-btn');
+            const imgEl = document.getElementById('profile-photo-img');
+            if (videoEl) {
+                videoEl.classList.add('hidden');
+            }
+            if (audioBtn) {
+                audioBtn.classList.add('hidden');
+            }
+            const floatingPrompt = document.getElementById('floating-unmute-prompt');
+            if (floatingPrompt) {
+                floatingPrompt.classList.add('hidden');
+            }
+            if (imgEl) {
+                imgEl.classList.remove('hidden');
+            }
+        }
+
+        function toggleAvatarAudio() {
+            const videoEl = document.getElementById('profile-avatar-video');
+            if (!videoEl) return;
+
+            videoEl.muted = !videoEl.muted;
+            if (!videoEl.muted) {
+                videoEl.volume = 1.0;
+                videoEl.play();
+                updateAudioUI(false);
+                showToast('Avatar audio unmuted');
+            } else {
+                updateAudioUI(true);
+            }
+        }
+
         function handleProfileImageError() {
             const profileImgEl = document.getElementById('profile-photo-img');
             const profileFallbackEl = document.getElementById('profile-photo-fallback');
@@ -1219,7 +1376,7 @@
 
             toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-lg text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0 ${bgClass}`;
             toast.innerHTML = `
-                <span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-emerald-400' : 'bg-rose-400'}"></span>
+                <span class="w-2 h-2 rounded-full shrink-0 ${type === 'success' ? 'bg-emerald-400' : 'bg-rose-400'}"></span>
                 <span>${message}</span>
             `;
 
@@ -1284,7 +1441,13 @@
 
             showToast(`Thank you, ${name}! Opening your email client to send message.`);
             
-            const mailtoBody = encodeURIComponent(`Hi Pavan,\n\n${message}\n\nBest regards,\n${name}\n(${email})`);
+            const mailtoBody = encodeURIComponent(`Hi Pavan,
+
+${message}
+
+Best regards,
+${name}
+(${email})`);
             const mailtoLink = `mailto:pavan@pavan-cloud.in?subject=${encodeURIComponent(subject)}&body=${mailtoBody}`;
             
             setTimeout(() => {
