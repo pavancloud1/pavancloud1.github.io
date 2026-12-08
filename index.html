@@ -154,8 +154,8 @@
                     
                     <!-- Right Column on Desktop / TOP FIRST on Mobile: Animated Video Avatar + Terminal Snapshot -->
                     <div class="order-first lg:order-last w-full lg:w-[29rem] shrink-0 space-y-4 sm:space-y-5">
-                        <!-- TOP ANIMATED AVATAR CARD (Full-Height Portrait Video Framing) -->
-                        <div class="relative rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 p-3.5 sm:p-4 shadow-xl backdrop-blur-sm">
+                        <!-- TOP ANIMATED AVATAR CARD -->
+                        <div class="relative rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-6 shadow-lg backdrop-blur-sm">
                             <!-- Floating Unmute Prompt Pill (visible while muted) -->
                             <button
                                 id="floating-unmute-prompt"
@@ -169,54 +169,69 @@
                                 </span>
                                 <span>Tap anywhere to hear Pavan's intro</span>
                             </button>
+                            <div class="flex items-center gap-4 sm:gap-5">
+                                <!-- Animated Video Avatar Frame (3.5 : 4.5 proportion) -->
+                                <div class="relative group w-36 h-44 sm:w-44 sm:h-56 rounded-xl overflow-hidden shrink-0 border-2 border-brand-500/50 dark:border-brand-400/50 bg-[#e8dfd5] shadow-md">
+                                    <video
+                                        id="profile-avatar-video"
+                                        src="avatar.mp4"
+                                        poster="0123445.jpg"
+                                        autoplay
+                                        loop
+                                        playsinline
+                                        onclick="toggleAvatarAudio()"
+                                        class="w-full h-full object-cover object-top cursor-pointer"
+                                        onerror="handleProfileVideoError()"
+                                    ></video>
 
-                            <!-- Full Vertical Video Frame matching Half-Body Portrait -->
-                            <div class="relative group w-full aspect-[9/14] max-h-[520px] rounded-xl overflow-hidden border-2 border-brand-500/50 dark:border-brand-400/50 bg-[#e8dfd5] shadow-md">
-                                <video
-                                    id="profile-avatar-video"
-                                    src="avatar.mp4"
-                                    poster="0123445.jpg"
-                                    autoplay
-                                    loop
-                                    playsinline
-                                    controls
-                                    controlslist="nodownload"
-                                    class="w-full h-full object-cover object-top"
-                                    onerror="handleProfileVideoError()"
-                                ></video>
+                                    <!-- Unmute / Mute Toggle Button -->
+                                    <button
+                                        id="avatar-audio-btn"
+                                        type="button"
+                                        onclick="toggleAvatarAudio()"
+                                        aria-label="Toggle Avatar Audio"
+                                        title="Tap to Unmute / Mute"
+                                        class="absolute bottom-1.5 right-1.5 z-10 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-950/80 hover:bg-brand-600 text-white backdrop-blur-sm border border-white/20 shadow-sm transition-colors cursor-pointer"
+                                    >
+                                        <i id="avatar-icon-muted" data-lucide="volume-x" class="w-3.5 h-3.5 text-rose-400"></i>
+                                        <i id="avatar-icon-unmuted" data-lucide="volume-2" class="w-3.5 h-3.5 hidden text-emerald-400"></i>
+                                        <span id="avatar-audio-label" class="text-[10px] font-mono font-semibold tracking-tight">Sound</span>
+                                    </button>
 
-                                <!-- Fallback Static Portrait (0123445.jpg) -->
-                                <img
-                                    id="profile-photo-img"
-                                    src="0123445.jpg"
-                                    alt="Pavan Kumar Gurijala - Portrait"
-                                    class="hidden w-full h-full passport-photo-crop"
-                                    onerror="handleProfileImageError()"
-                                />
+                                    <!-- Fallback Static Portrait (0123445.jpg) -->
+                                    <img
+                                        id="profile-photo-img"
+                                        src="0123445.jpg"
+                                        alt="Pavan Kumar Gurijala - Passport Portrait"
+                                        class="hidden w-full h-full passport-photo-crop"
+                                        onerror="handleProfileImageError()"
+                                    />
 
-                                <!-- Fallback SVG Portrait if external file isn't present in preview environment -->
-                                <div id="profile-photo-fallback" class="hidden w-full h-full bg-gradient-to-br from-brand-700 via-brand-600 to-sky-700 flex flex-col items-center justify-center text-white select-none">
-                                    <svg class="w-16 h-16 text-white/95" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                                        <circle cx="12" cy="7" r="4"></circle>
-                                    </svg>
-                                    <span class="text-sm font-mono font-bold tracking-wider uppercase mt-2 text-brand-100">PKG</span>
+                                    <!-- Fallback SVG Portrait if external file isn't present in preview environment -->
+                                    <div id="profile-photo-fallback" class="hidden w-full h-full bg-gradient-to-br from-brand-700 via-brand-600 to-sky-700 flex flex-col items-center justify-center text-white select-none">
+                                        <svg class="w-11 h-11 text-white/95" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                            <circle cx="12" cy="7" r="4"></circle>
+                                        </svg>
+                                        <span class="text-[11px] font-mono font-bold tracking-wider uppercase mt-1 text-brand-100">PKG</span>
+                                    </div>
                                 </div>
-                            </div>
 
-                            <!-- Compact Executive Credentials Bar Below Video -->
-                            <div class="mt-3 pt-2.5 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-                                <div>
-                                    <h2 class="font-bold text-slate-900 dark:text-white text-base sm:text-lg leading-tight">
+                                <!-- Executive Credentials -->
+                                <div class="flex-1 min-w-0">
+                                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-brand-50 dark:bg-brand-950/80 border border-brand-200/70 dark:border-brand-800/60 text-[10px] sm:text-[11px] font-mono font-semibold text-brand-700 dark:text-brand-300">
+                                        <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0"></i>
+                                        <span class="truncate">AZ-305 &bull; AZ-104 &bull; AZ-800</span>
+                                    </div>
+                                    <h2 class="mt-2 font-bold text-slate-900 dark:text-white text-base sm:text-xl leading-tight">
                                         Pavan Kumar Gurijala
                                     </h2>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                        M.Sc. (IT) &bull; MCSE &bull; ITIL v3 &bull; <span class="font-mono text-emerald-600 dark:text-emerald-400">20+ Yrs Infra</span>
+                                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                                        M.Sc. (IT) &bull; MCSE &bull; ITIL v3
                                     </p>
-                                </div>
-                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-brand-50 dark:bg-brand-950/80 border border-brand-200/70 dark:border-brand-800/60 text-[11px] font-mono font-semibold text-brand-700 dark:text-brand-300">
-                                    <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0"></i>
-                                    <span>AZ-305 &bull; AZ-104 &bull; AZ-800</span>
+                                    <p class="text-[11px] sm:text-xs font-mono text-emerald-600 dark:text-emerald-400 mt-1">
+                                        20+ Yrs Enterprise Infra
+                                    </p>
                                 </div>
                             </div>
                         </div>
